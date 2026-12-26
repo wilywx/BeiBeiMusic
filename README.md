@@ -8,6 +8,12 @@ Android 4.2+（minSdk 17）通用音乐播放器，四音源**纯本地直连**�
 - 手机竖屏
 - 车机横屏
 
+## 预览
+
+| 首页（手机竖屏 / 横屏） | 播放页（动态歌词 + 氛围背景） |
+| --- | --- |
+| ![首页](docs/screenshots/home.png) | ![播放页](docs/screenshots/player.png) |
+
 - 包名：`com.beibei.kwkgmusic`
 - 版本：`2.0.9`（versionCode 209）
 - minSdk 17 / targetSdk 23 / compileSdk 34
