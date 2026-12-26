@@ -15,7 +15,7 @@ Android 4.2+（minSdk 17）通用音乐播放器，四音源**纯本地直连**�
 | ![首页](docs/screenshots/home.png) | ![播放页](docs/screenshots/player.png) |
 
 - 包名：`com.beibei.kwkgmusic`
-- 版本：`2.0.9`（versionCode 209）
+- 版本：`2.1.0`（versionCode 210）
 - minSdk 17 / targetSdk 23 / compileSdk 34
 - 语言：Java + 原生 Android View（无 AndroidX）
 
@@ -76,6 +76,11 @@ app/src/main/java/com/beibei/kgmusic/
 ```
 
 ## 更新说明
+
+### V2.1.0
+- 修复网易云音源下登录页仍显示「登录态迁移（KGKG1 酷狗登录态串）」卡片的问题；网易云下隐藏整张迁移卡。
+- 修复网易云下点「点我刷新二维码」误走酷狗扫码接口的问题，改为重新获取网易云二维码。
+- GitHub Actions 自动发布：固定 ANDROID_USER_HOME 使用仓库 Secret 中的 debug keystore（CI 与本地签名一致），Release 附件改英文名（GitHub 会剥掉附件名中的中文）。
 
 ### V2.0.9
 - 新增第四音源网易云（`WyDirect`）：eapi 加密、设备指纹、Cookie 合并、两轮取流 + stagefright 预检（规避 CDN 403）、搜索/热搜/歌单/榜单/专辑/歌手/歌词、zxing 扫码登录与粘贴 Cookie 登录。

@@ -228,8 +228,9 @@
                 android:textColor="@color/primary"
                 android:visibility="gone" />
 
-            <!-- 登录态迁移：换设备复用（迁移功能收口到登录页，设置页只留退出登录） -->
+            <!-- 登录态迁移：换设备复用（迁移功能收口到登录页，设置页只留退出登录；仅酷狗音源显示） -->
             <LinearLayout
+                android:id="@+id/card_credential_migrate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/gap_lg"

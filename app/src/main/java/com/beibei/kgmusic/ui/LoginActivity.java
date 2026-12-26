@@ -46,6 +46,7 @@ public final class LoginActivity extends ScaledActivity {
     private EditText etCredential;
     private TextView btnImportCred;
     private TextView btnWyCookie;
+    private View cardCredentialMigrate;
 
     private final Handler handler = new Handler();
     private String qrKey;
@@ -76,6 +77,7 @@ public final class LoginActivity extends ScaledActivity {
         etCredential = (EditText) findViewById(R.id.et_credential);
         btnImportCred = (TextView) findViewById(R.id.btn_import_cred);
         btnWyCookie = (TextView) findViewById(R.id.btn_wy_cookie);
+        cardCredentialMigrate = findViewById(R.id.card_credential_migrate);
 
         ((ImageButton) findViewById(R.id.btn_back)).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -99,7 +101,11 @@ public final class LoginActivity extends ScaledActivity {
         btnQrRefresh.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startQrLogin();
+                if (wyMode) {
+                    startNeteaseQrLogin();
+                } else {
+                    startQrLogin();
+                }
             }
         });
         btnSendCode.setOnClickListener(new View.OnClickListener() {
@@ -139,6 +145,10 @@ public final class LoginActivity extends ScaledActivity {
             }
             if (btnWyCookie != null) {
                 btnWyCookie.setVisibility(View.VISIBLE);
+            }
+            // 登录态迁移串（KGKG1:...）是酷狗账号凭据，网易云下整卡隐藏，避免歧义
+            if (cardCredentialMigrate != null) {
+                cardCredentialMigrate.setVisibility(View.GONE);
             }
             qrTip.setText("使用网易云音乐 App 扫码登录");
             showPanel(true);

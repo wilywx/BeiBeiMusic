@@ -9,8 +9,8 @@ android {
     defaultConfig {
         applicationId = "com.beibei.kwkgmusic"
         minSdk = 17
-        versionCode = 209
-        versionName = "2.0.9-网易云音源接入"
+        versionCode = 210
+        versionName = "2.1.0-网易云登录页与CI修复"
 
         // Android 14+（HyperOS 1 / 澎湃1）禁止常规安装 targetSdk<23 的 APK，
         // 包装为「安装失败(-29) 安装包与MIUI系统不兼容」。minSdk 仍 17，4.x 车机不受影响；
