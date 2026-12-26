@@ -99,18 +99,18 @@
             </LinearLayout>
 
 
-            <!-- 账号与自动签到（标题按音源切换） -->
+            <!-- 已登录账号：通用面板，已登录哪个平台就显示哪个块；都没登录整块隐藏 -->
             <TextView
                 android:id="@+id/tv_account_section"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/gap_lg"
-                android:text="酷狗（KG）账号与自动签到"
+                android:text="已登录账号"
                 android:textSize="@dimen/text_sm"
                 android:textColor="@color/text_sub" />
 
             <LinearLayout
-                android:id="@+id/card_kg_account"
+                android:id="@+id/card_accounts"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/gap_sm"
@@ -120,6 +120,13 @@
                 android:paddingRight="16dp"
                 android:paddingTop="14dp"
                 android:paddingBottom="14dp">
+
+            <!-- 酷狗块 -->
+            <LinearLayout
+                android:id="@+id/block_kg_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -145,7 +152,7 @@
                             android:id="@+id/account_nickname"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="未登录酷狗账号"
+                            android:text="酷狗用户"
                             android:textSize="@dimen/text_md"
                             android:textStyle="bold"
                             android:textColor="@color/text_main"
@@ -157,7 +164,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="切换到酷狗音源时需登录"
+                            android:text="酷狗 · ID: -"
                             android:textSize="@dimen/text_xs"
                             android:textColor="@color/text_dim"
                             android:singleLine="true"
@@ -216,29 +223,140 @@
                         android:textSize="@dimen/text_md" />
                 </LinearLayout>
 
+                <!-- 酷狗按钮：切换 / 导出 / 退出 -->
                 <TextView
                     android:id="@+id/btn_kg_login"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/gap_md"
-                    android:text="登录酷狗账号（扫码 / 短信）"
+                    android:text="切换酷狗账号"
                     style="@style/KaButtonPrimary" />
 
-                <TextView
-                    android:id="@+id/btn_export_cred"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/gap_sm"
-                    android:text="导出酷狗登录态（复制到剪贴板）"
-                    style="@style/KaButtonGhost" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btn_export_cred"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="导出登录态"
+                        style="@style/KaButtonGhost" />
+
+                    <TextView
+                        android:id="@+id/btn_logout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/gap_sm"
+                        android:layout_weight="1"
+                        android:text="退出账号"
+                        style="@style/KaButtonGhost" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 分隔线：两个平台都登录时才显示 -->
+            <View
+                android:id="@+id/divider_accounts"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/divider" />
+
+            <!-- 网易云块 -->
+            <LinearLayout
+                android:id="@+id/block_wy_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@+id/wy_avatar"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/bg_avatar" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="@dimen/gap_md"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/wy_nickname"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="网易云用户"
+                            android:textSize="@dimen/text_md"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_main"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/wy_userid"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="网易云 · ID: -"
+                            android:textSize="@dimen/text_xs"
+                            android:textColor="@color/text_dim"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/btn_logout"
+                    android:id="@+id/btn_wy_login"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_md"
+                    android:text="切换网易云账号"
+                    style="@style/KaButtonPrimary" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/gap_sm"
-                    android:text="退出酷狗账号"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btn_wy_export"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="导出 Cookie"
+                        style="@style/KaButtonGhost" />
+
+                    <TextView
+                        android:id="@+id/btn_wy_logout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/gap_sm"
+                        android:layout_weight="1"
+                        android:text="退出账号"
+                        style="@style/KaButtonGhost" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_wy_refresh_fp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:text="刷新设备指纹"
                     style="@style/KaButtonGhost" />
+            </LinearLayout>
             </LinearLayout>
 
             <LinearLayout

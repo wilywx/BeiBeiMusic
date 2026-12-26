@@ -40,6 +40,17 @@ public final class SettingsActivity extends ScaledActivity {
     private TextView accountVip;
     private View rowAccountSign;
     private TextView accountSign;
+    private View cardAccounts;
+    private View blockKgAccount;
+    private View blockWyAccount;
+    private View dividerAccounts;
+    private ImageView wyAvatar;
+    private TextView wyNickname;
+    private TextView wyUserid;
+    private TextView btnWyLogin;
+    private TextView btnWyExport;
+    private TextView btnWyLogout;
+    private TextView btnWyRefreshFp;
     private TextView btnKgLogin;
     private TextView btnExportCred;
     private TextView btnLogout;
@@ -107,6 +118,17 @@ public final class SettingsActivity extends ScaledActivity {
         btnKgLogin = (TextView) findViewById(R.id.btn_kg_login);
         btnExportCred = (TextView) findViewById(R.id.btn_export_cred);
         btnLogout = (TextView) findViewById(R.id.btn_logout);
+        cardAccounts = findViewById(R.id.card_accounts);
+        blockKgAccount = findViewById(R.id.block_kg_account);
+        blockWyAccount = findViewById(R.id.block_wy_account);
+        dividerAccounts = findViewById(R.id.divider_accounts);
+        wyAvatar = (ImageView) findViewById(R.id.wy_avatar);
+        wyNickname = (TextView) findViewById(R.id.wy_nickname);
+        wyUserid = (TextView) findViewById(R.id.wy_userid);
+        btnWyLogin = (TextView) findViewById(R.id.btn_wy_login);
+        btnWyExport = (TextView) findViewById(R.id.btn_wy_export);
+        btnWyLogout = (TextView) findViewById(R.id.btn_wy_logout);
+        btnWyRefreshFp = (TextView) findViewById(R.id.btn_wy_refresh_fp);
         tgResumePlay = (ToggleView) findViewById(R.id.tg_resume_play);
         tgExitOnBack = (ToggleView) findViewById(R.id.tg_exit_on_back);
         tgPauseBt = (ToggleView) findViewById(R.id.tg_pause_bt);
@@ -379,6 +401,30 @@ public final class SettingsActivity extends ScaledActivity {
             @Override
             public void onClick(View v) {
                 logoutKg();
+            }
+        });
+        btnWyLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, LoginActivity.class));
+            }
+        });
+        btnWyExport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                exportWyCookie();
+            }
+        });
+        btnWyLogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                logoutWy();
+            }
+        });
+        btnWyRefreshFp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                confirmRefreshWyFp();
             }
         });
         // 遥控器焦点落在整行上，OK 键点行即切换；改动即自动保存
@@ -666,14 +712,9 @@ public final class SettingsActivity extends ScaledActivity {
         if (tvMusicSource != null) {
             tvMusicSource.setText(Prefs.getMusicSourceLabel());
         }
-                // KW/汽水/网易云都是纯直连，不显示这一行。
-                // 每日签到是酷狗账号的功能，其它音源下隐藏
+        // 账号面板按实际登录态显示：登录酷狗/网易云才出现对应块，都没登录整块隐藏
         if (rowAutoSign != null) {
-            rowAutoSign.setVisibility(Prefs.isKgSource() ? View.VISIBLE : View.GONE);
-        }
-                if (tvAccountSection != null) {
-            tvAccountSection.setText(Prefs.isNeteaseSource() ? "网易云音乐账号"
-                    : (Prefs.isKgSource() ? "酷狗（KG）账号与自动签到" : "账号登录"));
+            rowAutoSign.setVisibility(Prefs.isLoggedIn() && Prefs.isKgSource() ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -701,7 +742,11 @@ public final class SettingsActivity extends ScaledActivity {
                         Prefs.setMusicSource(target);
                         refreshSourceUi();
                         refreshKgAccount();
-                        if (Prefs.isKgSource() && !Prefs.isLoggedIn()) {
+                        if (Prefs.isNeteaseSource() && !WyDirect.isLoggedIn()) {
+                            Toast.makeText(SettingsActivity.this,
+                                    "已切换到网易云音源，登录后解锁每日推荐与我的歌单", Toast.LENGTH_LONG).show();
+                            startActivity(new Intent(SettingsActivity.this, LoginActivity.class));
+                        } else if (Prefs.isKgSource() && !Prefs.isLoggedIn()) {
                             Toast.makeText(SettingsActivity.this,
                                     "已切换到酷狗音源，请登录账号后使用完整功能", Toast.LENGTH_LONG).show();
                             startActivity(new Intent(SettingsActivity.this, LoginActivity.class));
@@ -739,84 +784,106 @@ public final class SettingsActivity extends ScaledActivity {
     }
 
     
+    /** 账号面板统一刷新：已登录哪个平台就显示哪个块，都没登录整块隐藏。 */
     private void refreshKgAccount() {
-        if (Prefs.isNeteaseSource()) {
-            refreshNeteaseAccount();
-            return;
+        boolean kgIn = Prefs.isLoggedIn();
+        boolean wyIn = WyDirect.isLoggedIn();
+        boolean any = kgIn || wyIn;
+        if (tvAccountSection != null) {
+            tvAccountSection.setVisibility(any ? View.VISIBLE : View.GONE);
         }
-        boolean loggedIn = Prefs.isLoggedIn();
-        if (loggedIn) {
+        if (cardAccounts != null) {
+            cardAccounts.setVisibility(any ? View.VISIBLE : View.GONE);
+        }
+        if (blockKgAccount != null) {
+            blockKgAccount.setVisibility(kgIn ? View.VISIBLE : View.GONE);
+        }
+        if (blockWyAccount != null) {
+            blockWyAccount.setVisibility(wyIn ? View.VISIBLE : View.GONE);
+        }
+        if (dividerAccounts != null) {
+            dividerAccounts.setVisibility(kgIn && wyIn ? View.VISIBLE : View.GONE);
+        }
+        if (kgIn) {
             accountNickname.setText(TextUtils.isEmpty(Prefs.getNickname())
                     ? "酷狗用户" : Prefs.getNickname());
-            accountUserid.setText("ID: " + Prefs.getUserId());
+            accountUserid.setText("酷狗 · ID: " + Prefs.getUserId());
             rowAccountVip.setVisibility(View.VISIBLE);
             rowAccountSign.setVisibility(View.VISIBLE);
-            btnKgLogin.setText("切换酷狗账号");
-            btnExportCred.setVisibility(View.VISIBLE);
-            btnLogout.setVisibility(View.VISIBLE);
             refreshAccountSign();
-            String avatarUrl = Prefs.getAvatar();
-            if (!TextUtils.isEmpty(avatarUrl)) {
-                final int px = (int) (56 * getResources().getDisplayMetrics().density);
-                ImageLoader.get().load(avatarUrl, px, new ImageLoader.LoadCallback() {
-                    @Override
-                    public void onLoaded(android.graphics.Bitmap bmp) {
-                        if (bmp != null && accountAvatar != null) {
-                            accountAvatar.setImageBitmap(bmp);
-                        }
-                    }
-                });
-            }
+            loadAvatar(accountAvatar, Prefs.getAvatar());
             loadVipDetail();
-        } else {
-            accountAvatar.setImageResource(R.drawable.ic_avatar);
-            accountNickname.setText("未登录酷狗账号");
-            accountUserid.setText(Prefs.isKgSource()
-                    ? "当前为酷狗音源，请先登录"
-                    : (Prefs.isQishuiSource()
-                            ? "汽水音乐免登录（搜索 + 场景模式，SVIP 仅试听）"
-                            : "默认酷我音源免登录，如需使用酷狗请先登录"));
-            rowAccountVip.setVisibility(View.GONE);
-            rowAccountSign.setVisibility(View.GONE);
-            btnKgLogin.setText("登录酷狗账号（扫码 / 短信）");
-            btnExportCred.setVisibility(View.GONE);
-            btnLogout.setVisibility(View.GONE);
+        }
+        if (wyIn) {
+            wyNickname.setText(TextUtils.isEmpty(WyDirect.nickname())
+                    ? "网易云用户" : WyDirect.nickname());
+            wyUserid.setText("网易云 · ID: " + WyDirect.uid());
+            loadAvatar(wyAvatar, WyDirect.avatar());
+            updateWyFpText();
         }
     }
 
-    /** 网易云音源下的账号卡片：显示网易云登录态（不显示酷狗 VIP/签到）。 */
-    private void refreshNeteaseAccount() {
-        boolean loggedIn = WyDirect.isLoggedIn();
-        if (loggedIn) {
-            accountNickname.setText(TextUtils.isEmpty(WyDirect.nickname())
-                    ? "网易云用户" : WyDirect.nickname());
-            accountUserid.setText("ID: " + WyDirect.uid());
-            rowAccountVip.setVisibility(View.GONE);
-            rowAccountSign.setVisibility(View.GONE);
-            btnKgLogin.setText("切换网易云账号");
-            btnExportCred.setVisibility(View.GONE);
-            btnLogout.setVisibility(View.VISIBLE);
-            String avatarUrl = WyDirect.avatar();
-            if (!TextUtils.isEmpty(avatarUrl)) {
-                final int px = (int) (56 * getResources().getDisplayMetrics().density);
-                ImageLoader.get().load(avatarUrl, px, new ImageLoader.LoadCallback() {
+    /** 网易云块底部「刷新设备指纹」按钮文案带当前前 8 位，一眼能看出是否刷新成功。 */
+    private void updateWyFpText() {
+        if (btnWyRefreshFp != null) {
+            btnWyRefreshFp.setText("刷新设备指纹（当前 " + WyDirect.deviceIdShort() + "）");
+        }
+    }
+
+    private void confirmRefreshWyFp() {
+        new AlertDialog.Builder(this)
+                .setTitle("刷新设备指纹")
+                .setMessage("更换本机网易云的 deviceId 与 NMTID，用于取流 403 或扫码被风控时恢复；不会退出当前账号。")
+                .setPositiveButton("刷新", new DialogInterface.OnClickListener() {
                     @Override
-                    public void onLoaded(android.graphics.Bitmap bmp) {
-                        if (bmp != null && accountAvatar != null) {
-                            accountAvatar.setImageBitmap(bmp);
-                        }
+                    public void onClick(DialogInterface d, int which) {
+                        String id = WyDirect.refreshDeviceFingerprint();
+                        updateWyFpText();
+                        Toast.makeText(SettingsActivity.this,
+                                "设备指纹已刷新：" + id, Toast.LENGTH_SHORT).show();
                     }
-                });
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    /** 头像异步加载：带 URL tag 防串号，空地址回退默认头像。 */
+    private void loadAvatar(final ImageView view, final String avatarUrl) {
+        if (view == null) {
+            return;
+        }
+        if (TextUtils.isEmpty(avatarUrl)) {
+            view.setTag(null);
+            view.setImageResource(R.drawable.ic_avatar);
+            return;
+        }
+        view.setTag(avatarUrl);
+        view.setImageResource(R.drawable.ic_avatar);
+        final int px = (int) (56 * getResources().getDisplayMetrics().density);
+        ImageLoader.get().load(avatarUrl, px, new ImageLoader.LoadCallback() {
+            @Override
+            public void onLoaded(android.graphics.Bitmap bmp) {
+                if (bmp != null && avatarUrl.equals(view.getTag())) {
+                    view.setImageBitmap(bmp);
+                }
             }
-        } else {
-            accountAvatar.setImageResource(R.drawable.ic_avatar);
-            accountNickname.setText("未登录网易云账号");
-            accountUserid.setText("免登录可用搜索/榜单/歌词；登录解锁每日推荐、我的歌单");
-            rowAccountVip.setVisibility(View.GONE);
-            rowAccountSign.setVisibility(View.GONE);
-            btnKgLogin.setText("登录网易云账号（扫码 / Cookie）");
-            btnExportCred.setVisibility(View.GONE);
-            btnLogout.setVisibility(View.GONE);
+        });
+    }
+
+    /** 导出网易云登录 Cookie（整条 MUSIC_U; __csrf 头，可直接粘贴到其他工具）。 */
+    private void exportWyCookie() {
+        try {
+            String c = WyDirect.cookie();
+            if (TextUtils.isEmpty(c)) {
+                Toast.makeText(this, "未登录网易云账号，无法导出", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            android.text.ClipboardManager cm = (android.text.ClipboardManager)
+                    getSystemService(CLIPBOARD_SERVICE);
+            cm.setText(c);
+            Toast.makeText(this, "网易云 Cookie 已复制到剪贴板", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "导出失败", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -838,26 +905,9 @@ public final class SettingsActivity extends ScaledActivity {
     }
 
     private void logoutKg() {
-        if (Prefs.isNeteaseSource()) {
-            new AlertDialog.Builder(this)
-                    .setTitle("退出网易云账号")
-                    .setMessage("清除本地网易云登录 Cookie？本机收藏和其它音源不受影响。")
-                    .setPositiveButton("退出", new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface d, int which) {
-                            WyDirect.clearCookie();
-                            refreshNeteaseAccount();
-                            Toast.makeText(SettingsActivity.this, "已退出网易云账号",
-                                    Toast.LENGTH_SHORT).show();
-                        }
-                    })
-                    .setNegativeButton("取消", null)
-                    .show();
-            return;
-        }
         new AlertDialog.Builder(this)
                 .setTitle("退出酷狗账号")
-                .setMessage("清除本地酷狗登录凭据？酷我（KW）音源不受影响。")
+                .setMessage("清除本地酷狗登录凭据？其他音源与网易云账号不受影响。")
                 .setPositiveButton("退出", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface d, int which) {
@@ -865,6 +915,23 @@ public final class SettingsActivity extends ScaledActivity {
                         SignAlarm.cancel(SettingsActivity.this);
                         refreshKgAccount();
                         Toast.makeText(SettingsActivity.this, "已退出酷狗账号",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void logoutWy() {
+        new AlertDialog.Builder(this)
+                .setTitle("退出网易云账号")
+                .setMessage("清除本地网易云 Cookie？其他音源与本机收藏不受影响。")
+                .setPositiveButton("退出", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int which) {
+                        WyDirect.clearCookie();
+                        refreshKgAccount();
+                        Toast.makeText(SettingsActivity.this, "已退出网易云账号",
                                 Toast.LENGTH_SHORT).show();
                     }
                 })
