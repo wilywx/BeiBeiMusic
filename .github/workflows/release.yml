@@ -42,20 +42,15 @@ jobs:
       - name: Build release APK
         run: |
           chmod +x ./gradlew
+          ls -l "$HOME/.android/debug.keystore" && sha256sum "$HOME/.android/debug.keystore"
           ./gradlew --no-daemon clean assembleRelease
 
-      - name: Prepare release asset
-        id: prep
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           APK="贝贝音乐KWKG-V${VERSION}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           ls -l "$APK"
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          name: "V${{ steps.prep.outputs.version }}"
-          generate_release_notes: true
-          files: 贝贝音乐KWKG-V${{ steps.prep.outputs.version }}.apk
+          gh release create "${GITHUB_REF_NAME}" "$APK" --title "V${VERSION}" --generate-notes --verify-tag
