@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 歌曲列表页：标题栏 + 列表 + 空态 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/song_list_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/gap_sm"
+        android:paddingRight="@dimen/gap_md"
+        android:paddingTop="@dimen/gap_sm">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/list_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/gap_sm"
+            android:textSize="@dimen/text_lg"
+            android:textStyle="bold"
+            android:textColor="@color/text_main"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="列表" />
+
+        <ImageButton
+            android:id="@+id/btn_fav"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_fav"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:contentDescription="收藏歌单"
+            android:nextFocusLeft="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 搜索源切换：同一关键词可临时换酷我/酷狗/汽水搜（不影响设置里的全局音源）；仅搜索结果页显示 -->
+    <LinearLayout
+        android:id="@+id/search_sources"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingRight="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_xs"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="6dp"
+            android:text="搜索源"
+            android:textSize="@dimen/text_xs"
+            android:textColor="@color/text_dim" />
+
+        <TextView
+            android:id="@+id/src_kw"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:layout_marginRight="6dp"
+            android:text="酷我"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_main"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/btn_back"
+            android:nextFocusRight="@+id/src_kg"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/src_kg"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:layout_marginRight="6dp"
+            android:text="酷狗"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/src_kw"
+            android:nextFocusRight="@+id/src_qs"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/src_qs"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="汽水"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/src_kg"
+            android:nextFocusRight="@+id/src_wy"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/src_wy"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="网易云"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/src_qs"
+            android:nextFocusRight="@+id/tab_all"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+    </LinearLayout>
+
+    <!-- 搜索结果页签：单曲 / 歌手 / 专辑 / 歌单；其他列表页隐藏 -->
+    <LinearLayout
+        android:id="@+id/search_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingRight="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_xs"
+        android:paddingBottom="@dimen/gap_xs"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tab_all"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:layout_marginRight="6dp"
+            android:text="单曲"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_main"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/btn_back"
+            android:nextFocusRight="@+id/tab_artist"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/tab_artist"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:layout_marginRight="6dp"
+            android:text="歌手"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/tab_all"
+            android:nextFocusRight="@+id/tab_album"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/tab_album"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:layout_marginRight="6dp"
+            android:text="专辑"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/tab_artist"
+            android:nextFocusRight="@+id/tab_playlist"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/tab_playlist"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="歌单"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:background="@drawable/bg_search_tab"
+            android:nextFocusLeft="@+id/tab_album"
+            android:nextFocusUp="@+id/btn_back"
+            android:nextFocusDown="@+id/song_list"
+            android:focusable="true"
+            android:clickable="true" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/song_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/stroke"
+            android:dividerHeight="1dp"
+            android:listSelector="@android:color/transparent"
+            android:scrollbars="none"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingRight="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_sm"
+            android:nextFocusUp="@+id/btn_back"
+            android:focusable="true" />
+
+        <ProgressBar
+            android:id="@+id/list_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/list_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textColor="@color/text_sub"
+            android:textSize="@dimen/text_sm"
+            android:text="@string/empty_hint"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

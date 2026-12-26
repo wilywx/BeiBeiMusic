@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 登录页：扫码 / 短信 两段切换 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:focusable="true"
+    android:background="@color/bg"
+    android:gravity="center_horizontal">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/gap_sm"
+        android:paddingRight="@dimen/gap_md"
+        android:paddingTop="@dimen/gap_sm">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/gap_sm"
+            android:text="@string/title_login"
+            android:textSize="@dimen/text_lg"
+            android:textStyle="bold"
+            android:textColor="@color/text_main" />
+    </LinearLayout>
+
+    <!-- 分段切换 -->
+    <RadioGroup
+        android:id="@+id/login_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginLeft="@dimen/page_margin"
+        android:layout_marginRight="@dimen/page_margin"
+        android:layout_marginTop="@dimen/gap_md"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_search"
+        android:padding="4dp">
+
+        <RadioButton
+            android:id="@+id/radio_qr"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:checked="true"
+            android:button="@null"
+            android:gravity="center"
+            android:background="@drawable/bg_segment"
+            android:textColor="@color/segment_text"
+            android:textSize="@dimen/text_sm"
+            android:text="@string/login_qr"
+            android:focusable="true" />
+
+        <RadioButton
+            android:id="@+id/radio_sms"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:button="@null"
+            android:gravity="center"
+            android:background="@drawable/bg_segment"
+            android:textColor="@color/segment_text"
+            android:textSize="@dimen/text_sm"
+            android:text="@string/login_sms"
+            android:focusable="true" />
+    </RadioGroup>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="@dimen/page_margin">
+
+            <!-- 扫码 -->
+            <LinearLayout
+                android:id="@+id/qr_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <FrameLayout
+                    android:layout_width="@dimen/qr_size"
+                    android:layout_height="@dimen/qr_size"
+                    android:background="@drawable/bg_panel"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:id="@+id/qr_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerInside"
+                        android:background="@color/white" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/qr_tip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_md"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_sub"
+                    android:text="使用酷狗 App 扫码登录" />
+
+                <TextView
+                    android:id="@+id/btn_qr_refresh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_md"
+                    android:text="点我刷新二维码"
+                    style="@style/KaButtonGhost" />
+
+                <!-- 网易云：支持直接粘贴 Cookie 登录（遥控可用，扫码被风控时兜底） -->
+                <TextView
+                    android:id="@+id/btn_wy_cookie"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:text="使用 Cookie 登录（粘贴）"
+                    android:visibility="gone"
+                    android:focusable="true"
+                    style="@style/KaButtonGhost" />
+            </LinearLayout>
+
+            <!-- 短信 -->
+            <LinearLayout
+                android:id="@+id/sms_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_mobile"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="手机号"
+                    android:textColorHint="@color/text_dim"
+                    android:textColor="@color/text_main"
+                    android:textSize="@dimen/text_md"
+                    android:background="@drawable/bg_search"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:singleLine="true"
+                    android:inputType="phone"
+                    android:focusable="true" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <EditText
+                        android:id="@+id/et_code"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:hint="验证码"
+                        android:textColorHint="@color/text_dim"
+                        android:textColor="@color/text_main"
+                        android:textSize="@dimen/text_md"
+                        android:inputType="number"
+                        android:singleLine="true"
+                        android:background="@drawable/bg_search"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/btn_send_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="@dimen/gap_sm"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:text="发送验证码"
+                        style="@style/KaButtonGhost" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_sms_login"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_md"
+                    android:text="登录"
+                    style="@style/KaButtonPrimary" />
+
+                <TextView
+                    android:id="@+id/sms_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/primary"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/login_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_sm"
+                android:gravity="center"
+                android:textSize="@dimen/text_sm"
+                android:textColor="@color/primary"
+                android:visibility="gone" />
+
+            <!-- 登录态迁移：换设备复用（迁移功能收口到登录页，设置页只留退出登录） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_lg"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="@dimen/gap_md"
+                android:focusable="true"
+                android:clickable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="登录态迁移（换设备直接复用）"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_sub" />
+
+                <EditText
+                    android:id="@+id/et_credential"
+                    android:layout_width="match_parent"
+                    android:layout_height="88dp"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:hint="粘贴别处导出的 KGKG1:… 登录态串"
+                    android:textColorHint="@color/text_dim"
+                    android:textColor="@color/text_main"
+                    android:textSize="@dimen/text_xs"
+                    android:gravity="top"
+                    android:background="@drawable/bg_search"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/btn_import_cred"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:text="导入登录态"
+                    style="@style/KaButtonPrimary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_sm"
+                    android:text="导出的串等于账号凭据，别发群里或公开截图。"
+                    android:textSize="@dimen/text_xs"
+                    android:textColor="@color/text_dim" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

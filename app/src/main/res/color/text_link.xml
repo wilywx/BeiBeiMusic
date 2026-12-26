@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 可点击文本（歌手 / 专辑）：聚焦变白，平时灰 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/white" />
+    <item android:state_pressed="true" android:color="@color/white" />
+    <item android:color="@color/text_sub" />
+</selector>

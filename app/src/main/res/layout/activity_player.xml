@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 播放页（单文件自适应）：竖屏组=老竖屏排版（小封面+全高歌词），横屏组=左右两栏。
+     两组 ID 相同，PlayerActivity 按方向切显隐并重新绑定，歌词实例随旋转移栽。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/player_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!-- 全屏氛围底：Muriel 式四层光晕 + 粒子波浪，横竖屏共用 -->
+    <com.beibei.kgmusic.ui.AmbientBgView
+        android:id="@+id/ambient_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ===== 竖屏组 ===== -->
+    <LinearLayout
+        android:id="@+id/group_portrait"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="visible">
+    <!-- 标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/gap_sm"
+        android:paddingRight="@dimen/gap_sm"
+        android:paddingTop="@dimen/gap_sm">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_queue"
+            android:nextFocusDown="@id/player_artist"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/player_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/title_player"
+            android:textSize="@dimen/text_md"
+            android:textColor="@color/text_main"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:gravity="center" />
+
+        <ImageButton
+            android:id="@+id/btn_queue"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_queue"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusLeft="@id/btn_back"
+            android:nextFocusDown="@id/player_album"
+            android:focusable="true"
+            android:clickable="true" />
+    </LinearLayout>
+
+    <!-- 曲目头：小封面 + 歌名/歌手·专辑（左对齐，不抢歌词空间） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/gap_sm"
+        android:paddingLeft="@dimen/gap_lg"
+        android:paddingRight="@dimen/gap_lg">
+
+        <com.beibei.kgmusic.ui.CoverView
+            android:id="@+id/player_cover"
+            android:layout_width="@dimen/cover_thumb"
+            android:layout_height="@dimen/cover_thumb"
+            app:ka_radius="12dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/gap_md"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/player_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold"
+                android:textColor="@color/text_main"
+                android:singleLine="true"
+                android:ellipsize="end" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="2dp">
+
+                <TextView
+                    android:id="@+id/player_artist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:minWidth="48dp"
+                    android:maxWidth="180dp"
+                    android:gravity="left|center_vertical"
+                    android:background="@drawable/bg_text_link"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:nextFocusUp="@id/btn_back"
+                    android:nextFocusDown="@+id/seek_bar"
+                    android:nextFocusRight="@id/player_album" />
+
+                <TextView
+                    android:id="@+id/player_album_dot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="·"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp" />
+
+                <TextView
+                    android:id="@+id/player_album"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:minWidth="48dp"
+                    android:maxWidth="180dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_text_link"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:nextFocusUp="@id/btn_queue"
+                    android:nextFocusDown="@+id/seek_bar"
+                    android:nextFocusLeft="@id/player_artist" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 歌词：主体区，吃掉全部剩余高度。焦点层面完全退出，遥控不进来 -->
+    <FrameLayout
+        android:id="@+id/lyric_host"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/gap_md"
+        android:minHeight="120dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:descendantFocusability="blocksDescendants"
+        android:clickable="false" />
+
+    <!-- 进度 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/gap_lg"
+        android:paddingRight="@dimen/gap_lg">
+
+        <TextView
+            android:id="@+id/time_cur"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_xs"
+            android:textColor="@color/text_sub"
+            android:minWidth="36dp" />
+
+        <com.beibei.kgmusic.ui.SeekBarLite
+            android:id="@+id/seek_bar"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/gap_xs"
+            android:layout_marginRight="@dimen/gap_xs"
+            android:focusable="true"
+            android:nextFocusUp="@id/player_artist"
+            android:nextFocusDown="@id/btn_play" />
+
+        <TextView
+            android:id="@+id/time_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_xs"
+            android:textColor="@color/text_sub"
+            android:gravity="right"
+            android:minWidth="36dp" />
+    </LinearLayout>
+
+    <!-- 控制行：模式 / 上一首 / 播放 / 下一首 / 收藏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="@dimen/gap_sm"
+        android:paddingBottom="@dimen/gap_lg">
+
+        <ImageButton
+            android:id="@+id/btn_mode"
+            android:layout_width="@dimen/btn_ctrl_size"
+            android:layout_height="@dimen/btn_ctrl_size"
+            android:src="@drawable/ic_mode_list"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_prev"
+            android:nextFocusLeft="@id/btn_fav"
+            android:nextFocusUp="@id/seek_bar"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <ImageButton
+            android:id="@+id/btn_prev"
+            android:layout_width="@dimen/btn_ctrl_size"
+            android:layout_height="@dimen/btn_ctrl_size"
+            android:layout_marginLeft="@dimen/gap_sm"
+            android:src="@drawable/ic_prev"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_play"
+            android:nextFocusLeft="@id/btn_mode"
+            android:nextFocusUp="@id/seek_bar"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <ImageButton
+            android:id="@+id/btn_play"
+            android:layout_width="@dimen/btn_play_size"
+            android:layout_height="@dimen/btn_play_size"
+            android:layout_marginLeft="@dimen/gap_md"
+            android:layout_marginRight="@dimen/gap_md"
+            android:src="@drawable/ic_play"
+            android:background="@drawable/bg_play_circle"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_next"
+            android:nextFocusLeft="@id/btn_prev"
+            android:nextFocusUp="@id/seek_bar"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <ImageButton
+            android:id="@+id/btn_next"
+            android:layout_width="@dimen/btn_ctrl_size"
+            android:layout_height="@dimen/btn_ctrl_size"
+            android:layout_marginRight="@dimen/gap_sm"
+            android:src="@drawable/ic_next"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_fav"
+            android:nextFocusLeft="@id/btn_play"
+            android:nextFocusUp="@id/seek_bar"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <ImageButton
+            android:id="@+id/btn_fav"
+            android:layout_width="@dimen/btn_ctrl_size"
+            android:layout_height="@dimen/btn_ctrl_size"
+            android:src="@drawable/ic_fav"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_mode"
+            android:nextFocusLeft="@id/btn_next"
+            android:nextFocusUp="@id/seek_bar"
+            android:focusable="true"
+            android:clickable="true" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/player_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="@dimen/gap_md"
+        android:textSize="@dimen/text_sm"
+        android:textColor="@color/primary"
+        android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ===== 横屏组 ===== -->
+    <LinearLayout
+        android:id="@+id/group_landscape"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/gap_sm"
+        android:paddingRight="@dimen/gap_sm"
+        android:paddingTop="@dimen/gap_xs">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusRight="@id/btn_queue"
+            android:nextFocusDown="@id/player_artist"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/player_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/title_player"
+            android:textSize="@dimen/text_md"
+            android:textColor="@color/text_main"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:gravity="center" />
+
+        <ImageButton
+            android:id="@+id/btn_queue"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_queue"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:nextFocusLeft="@id/btn_back"
+            android:nextFocusDown="@id/player_album"
+            android:focusable="true"
+            android:clickable="true" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- 左栏：封面 + 元信息 + 控制 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingRight="@dimen/gap_md"
+            android:paddingBottom="@dimen/gap_sm">
+
+            <!-- 封面占剩余高度，随屏幕高度自适应；手机横屏（高度仅 300dp+）时自动缩小，
+                 保证下面的歌名/进度/控制行不会被挤出屏幕 -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="@dimen/gap_sm">
+
+                <com.beibei.kgmusic.ui.CoverView
+                    android:id="@+id/player_cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    app:ka_fit="true"
+                    app:ka_maxSize="@dimen/cover_land_player"
+                    app:ka_radius="20dp" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/player_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_md"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold"
+                android:textColor="@color/text_main"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:gravity="center" />
+
+            <!-- 歌手 · 专辑：都能聚焦、都能点，OK 进搜索 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical|center_horizontal"
+                android:layout_marginTop="2dp">
+
+                <TextView
+                    android:id="@+id/player_artist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:minWidth="56dp"
+                    android:maxWidth="220dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_text_link"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:nextFocusUp="@id/btn_back"
+                    android:nextFocusDown="@+id/seek_bar"
+                    android:nextFocusRight="@id/player_album" />
+
+                <TextView
+                    android:id="@+id/player_album_dot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="·"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp" />
+
+                <TextView
+                    android:id="@+id/player_album"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:minWidth="56dp"
+                    android:maxWidth="220dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_text_link"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:nextFocusUp="@id/btn_queue"
+                    android:nextFocusDown="@+id/seek_bar"
+                    android:nextFocusLeft="@id/player_artist" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/gap_xs">
+
+                <TextView
+                    android:id="@+id/time_cur"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_xs"
+                    android:textColor="@color/text_sub"
+                    android:minWidth="36dp" />
+
+                <com.beibei.kgmusic.ui.SeekBarLite
+                    android:id="@+id/seek_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="@dimen/gap_xs"
+                    android:layout_marginRight="@dimen/gap_xs"
+                    android:focusable="true"
+                    android:nextFocusUp="@id/player_artist"
+                    android:nextFocusDown="@id/btn_play" />
+
+                <TextView
+                    android:id="@+id/time_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_xs"
+                    android:textColor="@color/text_sub"
+                    android:gravity="right"
+                    android:minWidth="36dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/gap_xs">
+
+                <ImageButton
+                    android:id="@+id/btn_mode"
+                    android:layout_width="@dimen/btn_ctrl_size"
+                    android:layout_height="@dimen/btn_ctrl_size"
+                    android:src="@drawable/ic_mode_list"
+                    android:background="@drawable/bg_icon_btn"
+                    android:scaleType="center"
+                    android:nextFocusRight="@id/btn_prev"
+                    android:nextFocusLeft="@id/btn_fav"
+                    android:nextFocusUp="@id/seek_bar"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btn_prev"
+                    android:layout_width="@dimen/btn_ctrl_size"
+                    android:layout_height="@dimen/btn_ctrl_size"
+                    android:layout_marginLeft="@dimen/gap_sm"
+                    android:src="@drawable/ic_prev"
+                    android:background="@drawable/bg_icon_btn"
+                    android:scaleType="center"
+                    android:nextFocusRight="@id/btn_play"
+                    android:nextFocusLeft="@id/btn_mode"
+                    android:nextFocusUp="@id/seek_bar"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btn_play"
+                    android:layout_width="@dimen/btn_play_size"
+                    android:layout_height="@dimen/btn_play_size"
+                    android:layout_marginLeft="@dimen/gap_md"
+                    android:layout_marginRight="@dimen/gap_md"
+                    android:src="@drawable/ic_play"
+                    android:background="@drawable/bg_play_circle"
+                    android:scaleType="center"
+                    android:nextFocusRight="@id/btn_next"
+                    android:nextFocusLeft="@id/btn_prev"
+                    android:nextFocusUp="@id/seek_bar"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btn_next"
+                    android:layout_width="@dimen/btn_ctrl_size"
+                    android:layout_height="@dimen/btn_ctrl_size"
+                    android:layout_marginRight="@dimen/gap_sm"
+                    android:src="@drawable/ic_next"
+                    android:background="@drawable/bg_icon_btn"
+                    android:scaleType="center"
+                    android:nextFocusRight="@id/btn_fav"
+                    android:nextFocusLeft="@id/btn_play"
+                    android:nextFocusUp="@id/seek_bar"
+                    android:focusable="true"
+                    android:clickable="true" />
+
+                <ImageButton
+                    android:id="@+id/btn_fav"
+                    android:layout_width="@dimen/btn_ctrl_size"
+                    android:layout_height="@dimen/btn_ctrl_size"
+                    android:src="@drawable/ic_fav"
+                    android:background="@drawable/bg_icon_btn"
+                    android:scaleType="center"
+                    android:nextFocusRight="@id/btn_mode"
+                    android:nextFocusLeft="@id/btn_next"
+                    android:nextFocusUp="@id/seek_bar"
+                    android:focusable="true"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/player_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="@dimen/gap_sm"
+                android:textSize="@dimen/text_sm"
+                android:textColor="@color/primary"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- 右栏：歌词。不再套灰底卡片，直接铺在页面背景上；
+             焦点层面完全退出（focusable=false + 子控件也不收焦点），遥控永远进不来，
+             触摸点歌词跳转仍然有效。 -->
+        <FrameLayout
+            android:id="@+id/lyric_host"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:layout_marginRight="@dimen/page_margin"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:descendantFocusability="blocksDescendants"
+            android:clickable="false" />
+    </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>

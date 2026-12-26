@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 推荐页：标题 + 胶囊搜索 + 每日推荐 + 精选歌单（整页可滚动，车机矮屏也不挤） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- 标题栏（横屏隐藏，见 values-land/bools.xml） -->
+    <LinearLayout
+        android:id="@+id/header_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingRight="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_md"
+        android:paddingBottom="@dimen/gap_sm">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="发现音乐"
+            android:textSize="@dimen/text_xl"
+            android:textColor="@color/text_main"
+            android:textStyle="bold"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/btn_settings_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_sub"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:text="设置" />
+    </LinearLayout>
+
+    <!-- 胶囊搜索（入口）：本身不接收文字，点一下进搜索页再输入 -->
+    <LinearLayout
+        android:id="@+id/search_capsule"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginLeft="@dimen/page_margin"
+        android:layout_marginRight="@dimen/page_margin"
+        android:layout_marginTop="@dimen/gap_sm"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_search"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:focusable="true"
+        android:clickable="true">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_search"
+            android:alpha="0.55"
+            android:layout_marginRight="8dp" />
+
+        <TextView
+            android:id="@+id/search_box"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:text="@string/hint_search"
+            android:textColor="@color/text_dim"
+            android:textSize="@dimen/text_sm"
+            android:singleLine="true" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/rec_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 每日推荐 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingTop="@dimen/gap_md"
+                android:text="每日推荐"
+                style="@style/KaTitle" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/recommend_row"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- 精选歌单 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingTop="@dimen/gap_lg"
+                android:text="精选歌单"
+                style="@style/KaTitle" />
+
+            <GridView
+                android:id="@+id/playlist_grid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:numColumns="auto_fit"
+                android:columnWidth="@dimen/grid_column"
+                android:horizontalSpacing="@dimen/gap_sm"
+                android:verticalSpacing="@dimen/gap_md"
+                android:stretchMode="columnWidth"
+                android:listSelector="@drawable/bg_list_focus"
+                android:scrollbars="none"
+                android:focusable="true"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:paddingTop="10dp"
+                android:paddingBottom="@dimen/gap_md" />
+
+            <TextView
+                android:id="@+id/recommend_empty"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:gravity="center"
+                android:textColor="@color/text_sub"
+                android:textSize="@dimen/text_sm"
+                android:text="@string/empty_hint"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

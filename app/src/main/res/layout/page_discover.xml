@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 发现页：标题 + 热搜 chips + 排行榜网格 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- 横屏隐藏的大标题（见 values-land/bools.xml） -->
+    <TextView
+        android:id="@+id/discover_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_md"
+        android:text="发现"
+        android:textSize="@dimen/text_xl"
+        android:textColor="@color/text_main"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_md"
+        android:text="热搜"
+        style="@style/KaTitle" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingRight="@dimen/page_margin"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/hot_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_lg"
+        android:text="排行榜"
+        style="@style/KaTitle" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <GridView
+            android:id="@+id/rank_grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:numColumns="auto_fit"
+            android:columnWidth="@dimen/grid_column"
+            android:horizontalSpacing="@dimen/gap_sm"
+            android:verticalSpacing="@dimen/gap_md"
+            android:stretchMode="columnWidth"
+            android:listSelector="@drawable/bg_list_focus"
+            android:scrollbars="none"
+            android:focusable="true"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingRight="@dimen/page_margin"
+            android:paddingTop="10dp"
+            android:paddingBottom="@dimen/gap_md" />
+
+        <TextView
+            android:id="@+id/discover_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textColor="@color/text_sub"
+            android:textSize="@dimen/text_sm"
+            android:text="@string/empty_hint"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

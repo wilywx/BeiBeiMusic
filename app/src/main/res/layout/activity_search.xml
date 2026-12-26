@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 搜索页：返回 + 可输入搜索条 + 热门搜索（遥控器直接选词就能搜）
+     根布局不参与焦点：焦点由热词 chip / 输入框 / 按钮持有，方向键才不会被容器吞掉 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:focusable="false"
+    android:descendantFocusability="afterDescendants"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/gap_sm"
+        android:paddingRight="@dimen/gap_md"
+        android:paddingTop="@dimen/gap_sm"
+        android:paddingBottom="@dimen/gap_sm">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/bg_icon_btn"
+            android:scaleType="center"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <LinearLayout
+            android:id="@+id/search_capsule"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/gap_sm"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_search"
+            android:paddingLeft="14dp"
+            android:paddingRight="4dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_search"
+                android:alpha="0.55"
+                android:layout_marginRight="8dp" />
+
+            <EditText
+                android:id="@+id/search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:hint="@string/hint_search"
+                android:textColorHint="@color/text_dim"
+                android:textColor="@color/text_main"
+                android:textSize="@dimen/text_sm"
+                android:background="@android:color/transparent"
+                android:singleLine="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true"
+                android:imeOptions="actionSearch"
+                android:inputType="text" />
+
+            <ImageButton
+                android:id="@+id/btn_search"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:src="@drawable/ic_search"
+                android:background="@drawable/bg_icon_btn"
+                android:scaleType="center"
+                android:focusable="true"
+                android:clickable="true" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 搜索历史：无历史时整体 GONE -->
+            <LinearLayout
+                android:id="@+id/hist_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:paddingTop="@dimen/gap_xs"
+                android:paddingBottom="@dimen/gap_sm"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/hist_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="搜索历史"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_sub" />
+
+                <TextView
+                    android:id="@+id/btn_hist_clear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="清空"
+                    android:textSize="@dimen/text_xs"
+                    android:textColor="@color/text_link"
+                    android:background="@drawable/bg_hot_chip"
+                    android:focusable="true"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/hist_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/hot_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:paddingTop="@dimen/gap_xs"
+                android:paddingBottom="@dimen/gap_sm"
+                android:text="热门搜索"
+                android:textSize="@dimen/text_sm"
+                android:textColor="@color/text_sub" />
+
+            <LinearLayout
+                android:id="@+id/hot_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:paddingBottom="@dimen/gap_md" />
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/search_tip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/page_margin"
+        android:paddingRight="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_sm"
+        android:text="遥控：左右选热词，OK 直接搜索；要用键盘时把焦点移到输入框按 OK"
+        android:textSize="@dimen/text_xs"
+        android:textColor="@color/text_dim" />
+</LinearLayout>

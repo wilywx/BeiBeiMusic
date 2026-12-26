@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 横屏：推荐页「发现音乐 + 设置」、发现页「发现」大标题都隐藏，把高度让给内容 -->
+    <bool name="hide_page_header">true</bool>
+    <!-- 横屏：搜索条不钉顶，跟着页面一起滚，把高度让给内容 -->
+    <bool name="pin_search">false</bool>
+</resources>

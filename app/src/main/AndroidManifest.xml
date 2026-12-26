@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- TV 端无触摸屏，声明为非必须，手机/电视一个 APK 通吃 -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+
+    <application
+        android:name=".KaApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:largeHeap="false"
+        android:hardwareAccelerated="true"
+        android:resizeableActivity="true"
+        android:theme="@style/AppTheme">
+
+        <!--
+          minSdk 停在 17（兼容 Android 4.2 盒子），targetSdk=23 避开 Android 14+ 安装禁令。
+          Android 8+ 会对 targetSdk<24 且未声明可调整尺寸的应用强制 16:9 信箱化，
+          手机上就是上下黑边。
+          下面两条把信箱化关掉，旧系统会忽略，不影响 4.2。
+        -->
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="2.4" />
+
+        <!-- 唯一首页：手机竖屏/横屏、TV 都进 TvHomeActivity（四行信息流，无底部 dock） -->
+        <activity
+            android:name=".ui.TvHomeActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- MainActivity：三 Tab 页已退役，仅作通知打开的兜底入口（转发到 TvHomeActivity） -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified" />
+
+        <!-- 全部 Activity 显式吃掉方向/尺寸/键盘/UI 模式变化：
+             电视/车机（Android 4 遥控设备）上这些变化会触发重建，表现为
+             "闪进播放页立刻退回、首页重新加载"。声明后由 onConfigurationChanged 接管，不重建。 -->
+        <activity
+            android:name=".ui.PlayerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name=".ui.SongListActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name=".ui.SearchActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified"
+            android:windowSoftInputMode="adjustPan|stateVisible" />
+
+        <service
+            android:name=".player.MusicService"
+            android:exported="false" />
+
+        <receiver
+            android:name=".player.SignReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".player.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".player.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

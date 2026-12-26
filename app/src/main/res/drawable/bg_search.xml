@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 胶囊搜索框：聚焦时描红边（遥控器进推荐页第一个焦点就是它） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_hi" />
+            <corners android:radius="24dp" />
+            <stroke android:width="2dp" android:color="@color/focus_ring" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_hi" />
+            <corners android:radius="24dp" />
+            <stroke android:width="2dp" android:color="@color/focus_ring" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_press" />
+            <corners android:radius="24dp" />
+            <stroke android:width="1dp" android:color="@color/stroke" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card" />
+            <corners android:radius="24dp" />
+            <stroke android:width="1dp" android:color="@color/stroke" />
+        </shape>
+    </item>
+</selector>

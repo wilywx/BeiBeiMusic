@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 我的页：资料头 + 签到/设置 + 我的歌单；未登录走居中引导 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- 未登录 -->
+    <LinearLayout
+        android:id="@+id/login_panel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <com.beibei.kgmusic.ui.CoverView
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            app:ka_circle="true"
+            android:src="@drawable/ic_tab_mine" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_md"
+            android:textSize="@dimen/text_md"
+            android:textColor="@color/text_sub"
+            android:text="登录后同步歌单与收藏" />
+
+        <TextView
+            android:id="@+id/btn_login"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_lg"
+            android:minWidth="160dp"
+            android:text="登录 / 注册"
+            style="@style/KaButtonPrimary" />
+
+        <!-- 未登录也要能进设置 -->
+        <TextView
+            android:id="@+id/btn_settings_out"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_md"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="设置（音源 / 功能开关）"
+            android:textColor="@color/text_sub"
+            android:textSize="@dimen/text_sm"
+            android:focusable="true"
+            android:clickable="true" />
+    </LinearLayout>
+
+    <!-- 已登录 -->
+    <LinearLayout
+        android:id="@+id/profile_panel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- 资料头 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingRight="@dimen/page_margin"
+            android:paddingTop="@dimen/gap_md"
+            android:paddingBottom="@dimen/gap_md">
+
+            <com.beibei.kgmusic.ui.CoverView
+                android:id="@+id/avatar"
+                android:layout_width="@dimen/avatar_size"
+                android:layout_height="@dimen/avatar_size"
+                app:ka_circle="true" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="@dimen/gap_md"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/nickname"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_lg"
+                    android:textColor="@color/text_main"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/vip_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/vip_gold"
+                    android:singleLine="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 签到 / 设置：靠左、定宽，不做整行条幅 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingRight="@dimen/page_margin">
+
+            <TextView
+                android:id="@+id/btn_sign"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="200dp"
+                android:text="签到领 VIP"
+                style="@style/KaButtonPrimary" />
+
+            <TextView
+                android:id="@+id/btn_settings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="110dp"
+                android:layout_marginLeft="@dimen/gap_sm"
+                android:text="设置"
+                style="@style/KaButtonGhost" />
+        </LinearLayout>
+
+        <!-- 我的歌单 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingTop="@dimen/gap_lg"
+            android:paddingBottom="4dp"
+            android:text="我的歌单"
+            style="@style/KaTitle" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <GridView
+                android:id="@+id/my_playlist_grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:numColumns="auto_fit"
+                android:columnWidth="@dimen/grid_column"
+                android:horizontalSpacing="@dimen/gap_sm"
+                android:verticalSpacing="@dimen/gap_md"
+                android:stretchMode="columnWidth"
+                android:listSelector="@drawable/bg_list_focus"
+                android:scrollbars="none"
+                android:focusable="true"
+                android:paddingLeft="@dimen/page_margin"
+                android:paddingRight="@dimen/page_margin"
+                android:paddingTop="8dp"
+                android:paddingBottom="@dimen/gap_md" />
+
+            <TextView
+                android:id="@+id/mine_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textColor="@color/text_sub"
+                android:textSize="@dimen/text_sm"
+                android:text="@string/empty_hint"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

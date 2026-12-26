@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CoverView">
+        <!-- 圆角半径；不填用 @dimen/cover_radius -->
+        <attr name="ka_radius" format="dimension" />
+        <!-- 是否画成圆形 -->
+        <attr name="ka_circle" format="boolean" />
+        <!-- 是否强制 1:1（宽度决定高度），用于网格封面 -->
+        <attr name="ka_square" format="boolean" />
+        <!-- 自适应正方形：取可用宽高较小值，随容器高度自动缩放 -->
+        <attr name="ka_fit" format="boolean" />
+        <!-- 自适应时的上限尺寸 -->
+        <attr name="ka_maxSize" format="dimension" />
+    </declare-styleable>
+    <declare-styleable name="MaxWidthLayout">
+        <!-- 内容最大宽度：超出则夹住并居中，避免车机横屏下表单铺成条幅 -->
+        <attr name="ka_maxWidth" format="dimension" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 基准：手机竖屏（360x640dp 起） -->
+    <dimen name="page_margin">16dp</dimen>
+    <dimen name="card_radius">14dp</dimen>
+    <dimen name="cover_radius">12dp</dimen>
+    <dimen name="cover_radius_sm">8dp</dimen>
+    <dimen name="tab_height">56dp</dimen>
+    <dimen name="mini_height">56dp</dimen>
+    <dimen name="avatar_size">60dp</dimen>
+
+    <dimen name="text_xs">11sp</dimen>
+    <dimen name="text_sm">13sp</dimen>
+    <dimen name="text_md">15sp</dimen>
+    <dimen name="text_lg">18sp</dimen>
+    <dimen name="text_xl">22sp</dimen>
+
+    <dimen name="gap_xs">4dp</dimen>
+    <dimen name="gap_sm">8dp</dimen>
+    <dimen name="gap_md">16dp</dimen>
+    <dimen name="gap_lg">24dp</dimen>
+
+    <dimen name="grid_column">104dp</dimen>
+    <dimen name="cover_tile">104dp</dimen>
+    <dimen name="cover_rec">112dp</dimen>
+    <dimen name="cover_row">48dp</dimen>
+    <dimen name="cover_player">152dp</dimen>
+    <dimen name="cover_land_player">240dp</dimen>
+    <dimen name="btn_play_size">68dp</dimen>
+    <dimen name="btn_ctrl_size">48dp</dimen>
+    <dimen name="btn_icon_size">22dp</dimen>
+
+    <!-- 横屏 TV 卡片间距的一半（两侧各一半，合计 tv_card_gap_half*2），
+         留够焦点放大的余量，卡片放大后不会和邻居贴在一起 -->
+    <dimen name="tv_card_gap_half">5dp</dimen>
+    <!-- 卡片布局尺寸按「放大后」预留：未选中缩到 1/1.14 显示，选中放大到 1.0 刚好占满盒子，永不超出 -->
+    <dimen name="cover_tv">128dp</dimen>
+
+    <dimen name="tv_text_bump">4dp</dimen>
+    <dimen name="settings_max_width">520dp</dimen>
+    <dimen name="cover_thumb">64dp</dimen>
+    <!-- 登录页二维码尺寸：竖屏原大，横屏缩小，TV 大屏横屏保持原大 -->
+    <dimen name="qr_size">240dp</dimen>
+</resources>

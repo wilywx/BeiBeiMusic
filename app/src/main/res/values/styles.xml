@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      API17 只能用 Holo 主题；Material 主题在 21+ 存在，见 values-v21。
+      原来的 android:Theme.Material.Light.NoActionBar 在 Android 4.2 上会 Resources$NotFoundException。
+    -->
+    <style name="AppTheme" parent="android:Theme.Holo.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textViewStyle">@style/KaTextView</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="KaTextView" parent="android:Widget.TextView">
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:textSize">@dimen/text_md</item>
+    </style>
+
+    <style name="KaTitle">
+        <item name="android:textSize">@dimen/text_lg</item>
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="KaSub">
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textColor">@color/text_sub</item>
+    </style>
+
+    <!-- 页面大标题（如搜索页/歌单页标题栏） -->
+    <style name="KaHeader">
+        <item name="android:textSize">@dimen/text_lg</item>
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- 次要说明文字 -->
+    <style name="KaMeta">
+        <item name="android:textSize">@dimen/text_xs</item>
+        <item name="android:textColor">@color/text_sub</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- 主按钮：沙金胶囊 -->
+    <style name="KaButtonPrimary">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">#FF141821</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:paddingLeft">@dimen/gap_lg</item>
+        <item name="android:paddingRight">@dimen/gap_lg</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- 次按钮：描边胶囊 -->
+    <style name="KaButtonGhost">
+        <item name="android:background">@drawable/btn_ghost</item>
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:gravity">center</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:paddingLeft">@dimen/gap_lg</item>
+        <item name="android:paddingRight">@dimen/gap_lg</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色底：对齐贝贝音乐，车机强光下对比更稳 -->
+    <color name="bg">#FF0B0E14</color>
+    <color name="card">#FF121826</color>
+    <color name="card_hi">#FF1B2334</color>
+    <color name="card_press">#FF161C29</color>
+    <color name="stroke">#FF1E2636</color>
+
+    <!-- 主强调：玫瑰红 -->
+    <color name="primary">#FFE11D48</color>
+    <color name="primary_dark">#FF8E1230</color>
+    <color name="focus_ring">#FFE11D48</color>
+
+    <!-- 主按钮：沙金 -->
+    <color name="sand">#FFD6A57E</color>
+    <color name="sand_dark">#FFA8805D</color>
+
+    <color name="text_main">#FFF1F5F9</color>
+    <color name="text_sub">#FF7B879B</color>
+    <color name="text_dim">#FF5A6478</color>
+    <color name="divider">#FF1E2636</color>
+    <color name="tab_bg">#FF0F141F</color>
+    <color name="vip_gold">#FFC9A063</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="scrim">#66000000</color>
+</resources>

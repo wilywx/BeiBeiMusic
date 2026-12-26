@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 歌单网格条目：1:1 圆角封面 + 标题 + 播放量；焦点描边由容器在子视图之上绘制 -->
+<com.beibei.kgmusic.ui.FocusTileLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:clickable="true"
+    app:ka_radius="@dimen/cover_radius">
+
+    <com.beibei.kgmusic.ui.CoverView
+        android:id="@+id/pl_cover"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:ka_square="true" />
+
+    <TextView
+        android:id="@+id/pl_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:textSize="@dimen/text_sm"
+        android:textColor="@color/tile_label"
+        android:duplicateParentState="true"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/pl_play"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textSize="@dimen/text_xs"
+        android:textColor="@color/text_dim"
+        android:singleLine="true"
+        android:ellipsize="end" />
+</com.beibei.kgmusic.ui.FocusTileLayout>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 播放页次级圆形按钮：半透明浮起 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/card_press" />
+            <stroke android:width="1dp" android:color="@color/stroke" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/card_hi" />
+            <stroke android:width="2dp" android:color="@color/focus_ring" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/card_hi" />
+            <stroke android:width="2dp" android:color="@color/focus_ring" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/card" />
+            <stroke android:width="1dp" android:color="@color/stroke" />
+        </shape>
+    </item>
+</selector>

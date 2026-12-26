@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 横屏（车机 1024x600、手机横屏）：高度只有 533dp，所有尺寸收一档，给列表留空间 -->
+    <dimen name="page_margin">20dp</dimen>
+    <dimen name="card_radius">14dp</dimen>
+    <dimen name="cover_radius">10dp</dimen>
+    <dimen name="cover_radius_sm">8dp</dimen>
+    <dimen name="tab_height">52dp</dimen>
+    <dimen name="mini_height">52dp</dimen>
+    <dimen name="avatar_size">56dp</dimen>
+
+    <dimen name="text_xs">11sp</dimen>
+    <dimen name="text_sm">12sp</dimen>
+    <dimen name="text_md">14sp</dimen>
+    <dimen name="text_lg">17sp</dimen>
+    <dimen name="text_xl">20sp</dimen>
+
+    <dimen name="gap_xs">4dp</dimen>
+    <dimen name="gap_sm">8dp</dimen>
+    <dimen name="gap_md">14dp</dimen>
+    <dimen name="gap_lg">20dp</dimen>
+
+    <dimen name="grid_column">132dp</dimen>
+    <dimen name="cover_tile">132dp</dimen>
+    <dimen name="cover_rec">104dp</dimen>
+    <dimen name="cover_row">44dp</dimen>
+    <dimen name="cover_player">200dp</dimen>
+    <dimen name="cover_land_player">190dp</dimen>
+    <dimen name="btn_play_size">62dp</dimen>
+    <dimen name="btn_ctrl_size">44dp</dimen>
+    <dimen name="btn_icon_size">20dp</dimen>
+    <dimen name="tv_card_gap_half">4dp</dimen>
+    <dimen name="cover_tv">119dp</dimen>
+    <dimen name="settings_max_width">560dp</dimen>
+    <dimen name="cover_thumb">56dp</dimen>
+    <!-- 登录页二维码尺寸：竖屏原大，横屏缩小，TV 大屏横屏保持原大 -->
+    <dimen name="qr_size">170dp</dimen>
+</resources>

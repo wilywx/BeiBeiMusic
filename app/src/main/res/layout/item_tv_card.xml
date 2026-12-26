@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV 卡片：封面槽位按「放大后」尺寸给（cover_tv），未选中缩到 1/1.14 显示、选中放大到 1.0。
+     任何状态下都不超出自己的布局盒子 —— 从根上消除"放大后被裁 / 被下一行盖住" -->
+<com.beibei.kgmusic.ui.TvCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tv_card"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/tv_card_gap_half"
+    android:layout_marginRight="@dimen/tv_card_gap_half"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:focusable="true"
+    android:clickable="true"
+    android:clipChildren="false">
+
+    <com.beibei.kgmusic.ui.CoverView
+        android:id="@+id/tv_card_cover"
+        android:layout_width="@dimen/cover_tv"
+        android:layout_height="@dimen/cover_tv"
+        app:ka_radius="@dimen/cover_radius" />
+
+    <TextView
+        android:id="@+id/tv_card_title"
+        android:layout_width="@dimen/cover_tv"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_horizontal"
+        android:background="@color/bg"
+        android:textSize="@dimen/text_sm"
+        android:textColor="@color/tile_label"
+        android:duplicateParentState="true"
+        android:singleLine="true"
+        android:ellipsize="end" />
+</com.beibei.kgmusic.ui.TvCardView>

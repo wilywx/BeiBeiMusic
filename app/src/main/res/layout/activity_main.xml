@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主页壳：内容区 + 浮起迷你播放条 + 底部胶囊 Tab -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <FrameLayout
+        android:id="@+id/content_host"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 迷你播放条容器：留出左右下内边距，做浮起卡片观感 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="6dp">
+
+        <LinearLayout
+            android:id="@+id/mini_player"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/mini_height"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_mini"
+            android:paddingLeft="8dp"
+            android:paddingRight="6dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:visibility="gone">
+
+            <com.beibei.kgmusic.ui.CoverView
+                android:id="@+id/mini_cover"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                app:ka_radius="10dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/mini_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_sm"
+                    android:textColor="@color/text_main"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="未在播放" />
+
+                <TextView
+                    android:id="@+id/mini_artist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_xs"
+                    android:textColor="@color/text_sub"
+                    android:singleLine="true"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/mini_play_pause"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_play"
+                android:background="@drawable/bg_icon_btn"
+                android:scaleType="center"
+                android:focusable="true"
+                android:clickable="true" />
+
+            <ImageButton
+                android:id="@+id/mini_next"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_next"
+                android:background="@drawable/bg_icon_btn"
+                android:scaleType="center"
+                android:focusable="true"
+                android:clickable="true" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/stroke" />
+
+    <!-- 底部 Tab -->
+    <LinearLayout
+        android:id="@+id/tab_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tab_height"
+        android:orientation="horizontal"
+        android:background="@color/tab_bg"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <include android:id="@+id/tab_recommend" layout="@layout/item_tab" />
+        <include android:id="@+id/tab_discover" layout="@layout/item_tab" />
+        <include android:id="@+id/tab_mine" layout="@layout/item_tab" />
+    </LinearLayout>
+</LinearLayout>

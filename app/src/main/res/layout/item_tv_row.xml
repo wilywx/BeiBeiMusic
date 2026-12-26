@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV 首页一行：标题在行上方（不占横向空间，图片那一排能多放几张）+ 横向卡片容器 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:clipChildren="false">
+
+    <TextView
+        android:id="@+id/tv_row_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/page_margin"
+        android:textSize="@dimen/text_sm"
+        android:textColor="@color/text_sub"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+    <com.beibei.kgmusic.ui.TvRowScrollView
+        android:id="@+id/tv_row_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:focusable="false">
+
+        <com.beibei.kgmusic.ui.TvRowsLayout
+            android:id="@+id/tv_row_cards"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/page_margin"
+            android:paddingRight="@dimen/page_margin"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:clipChildren="false" />
+    </com.beibei.kgmusic.ui.TvRowScrollView>
+</LinearLayout>

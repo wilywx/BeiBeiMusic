@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 竖屏留标题栏；横屏高度紧张，默认隐藏（values-land 覆盖为 true） -->
+    <bool name="hide_page_header">false</bool>
+    <!-- 竖屏：搜索条固定置顶（内容够高，钉住更好用） -->
+    <bool name="pin_search">true</bool>
+</resources>
