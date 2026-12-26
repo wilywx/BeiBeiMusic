@@ -1,6 +1,12 @@
 # 贝贝音乐 KWKG
 
-Android 4.2+（minSdk 17）车机音乐播放器，支持遥控器操作，四音源**纯本地直连**（无远程 API / 无第三方代理）。
+Android 4.2+（minSdk 17）通用音乐播放器，四音源**纯本地直连**（无远程 API / 无第三方代理）。
+
+**一套 APK 适配多种设备，已实测：**
+
+- Android 4 盒子 + 遥控器
+- 手机竖屏
+- 车机横屏
 
 - 包名：`com.beibei.kwkgmusic`
 - 版本：`2.0.9`（versionCode 209）
@@ -38,6 +44,17 @@ export JAVA_HOME=/path/to/jdk
 ```
 
 产物：`app/build/outputs/apk/release/app-release.apk`
+
+## 发布 Release（自动构建）
+
+仓库配置了 GitHub Actions：推送 `v*` 标签后自动构建正式包并创建 Release、上传 APK 附件。
+
+```bash
+git tag v2.0.9
+git push origin v2.0.9
+```
+
+工作流位于 `.github/workflows/release.yml`；签名使用仓库 Secret `DEBUG_KEYSTORE_BASE64`（还原到 `~/.android/debug.keystore`），保证 CI 产物与本机 debug 签名一致、可覆盖安装。
 
 依赖：`com.google.zxing:core:3.5.3`（扫码登录本地生成二维码，来自 mavenCentral，首次构建需联网或已有 Gradle 缓存）。
 
