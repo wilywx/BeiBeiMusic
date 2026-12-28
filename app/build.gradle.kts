@@ -9,13 +9,19 @@ android {
     defaultConfig {
         applicationId = "com.beibei.kwkgmusic"
         minSdk = 17
-        versionCode = 211
-        versionName = "2.1.1-账号面板通用化"
+        versionCode = 212
+        versionName = "2.1.2-自适应图标修复偏小"
 
         // Android 14+（HyperOS 1 / 澎湃1）禁止常规安装 targetSdk<23 的 APK，
         // 包装为「安装失败(-29) 安装包与MIUI系统不兼容」。minSdk 仍 17，4.x 车机不受影响；
         // 无危险权限，不触发运行时权限；后台限制(24+)/明文拦截(28+)均不激活。
         targetSdk = 23
+
+        // 前景矢量 drawable/ic_launcher_foreground 只被 API 26+ 的 mipmap-anydpi-v26/ic_launcher.xml 引用，
+        // API 21+ 原生支持 VectorDrawable，不需要 AGP 为 minSdk<21 自动栅格化 6 档 PNG（否则白胖 8.7 KB）。
+        vectorDrawables {
+            generatedDensities?.clear()
+        }
     }
 
     buildTypes {

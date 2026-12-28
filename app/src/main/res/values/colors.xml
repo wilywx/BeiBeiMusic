@@ -26,4 +26,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
     <color name="scrim">#66000000</color>
+
+    <!-- 自适应图标背景色：取原 96px 图标主色 #EE5659 -->
+    <color name="ic_launcher_bg">#FFEE5659</color>
 </resources>

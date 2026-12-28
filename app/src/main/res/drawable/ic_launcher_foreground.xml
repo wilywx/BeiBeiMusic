@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景（API 26+）：白色拱形 + 音符，坐标按 mipmap-xhdpi/ic_launcher.png 的 96px 设计整体平移 +6 映射到 108dp，
+     全部落在中心 66dp 安全区内，桌面按满格绘制时与其它自适应图标等大 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 拱形：左腿细、右腿粗，与原图一致 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M41,78L41,50C41,41.5 48,36 57.5,36C67,36 74,41.5 74,50L74,79L67.5,79L67.5,50.5C67.5,46.5 63.5,44 57.5,44C51.5,44 46.5,46.5 46.5,50.5L46.5,78Z" />
+    <!-- 音符竖杆 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M62,50L62,64" />
+    <!-- 音符符头：右倾 -30° 的椭圆 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M63.6,64.9A8.2,4.7 -30 1 1 49.4,73.1A8.2,4.7 -30 1 1 63.6,64.9Z" />
+</vector>
